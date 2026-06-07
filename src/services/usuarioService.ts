@@ -1,0 +1,36 @@
+import { Usuario } from '../models/Usuario'
+import { API_URL } from './api'
+
+const URL = `${API_URL}/usuarios`
+
+export const getUsuarios = async (): Promise<Usuario[]> => {
+  const res = await fetch(URL)
+  return res.json()
+}
+
+export const getUsuarioById = async (id: string): Promise<Usuario> => {
+  const res = await fetch(`${URL}/${id}`)
+  return res.json()
+}
+
+export const createUsuario = async (data: Omit<Usuario, 'id'> & { id?: string }): Promise<Usuario> => {
+  const res = await fetch(URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  })
+  return res.json()
+}
+
+export const updateUsuario = async (id: string, data: Partial<Usuario>): Promise<Usuario> => {
+  const res = await fetch(`${URL}/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  })
+  return res.json()
+}
+
+export const deleteUsuario = async (id: string): Promise<void> => {
+  await fetch(`${URL}/${id}`, { method: 'DELETE' })
+}
